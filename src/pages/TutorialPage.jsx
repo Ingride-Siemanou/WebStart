@@ -27,7 +27,7 @@ const lessons = {
       "Créer un titre et un paragraphe.",
       "Construire une première page web.",
     ],
-    video: "https://www.youtube.com/embed/UB1O30fR-EE",
+    video:"/videos/tuto2.mp4",
     steps: [
       {
         title: "Créer ton fichier",
@@ -447,6 +447,15 @@ function MotionLesson({ lesson }) {
           pour construire une expérience web.
         </p>
 
+<div className="lesson-video">
+  <video controls width="100%">
+    <source
+      src="/videos/video%20projet%20wbstart.mp4"
+      type="video/mp4"
+    />
+    Ton navigateur ne peut pas lire cette vidéo.
+  </video>
+</div>
         <div className="motion-grid">
           {lesson.parts.map((part) => (
             <div className="lesson-sidebar-card" key={part.number}>
@@ -1031,73 +1040,527 @@ bouton.addEventListener("click", function() {
 }
 
 
-function ResponsiveLesson({ lesson }) {
+
+function ResponsiveLesson() {
   return (
-    <>
-      <section className="lesson-section">
-        <SectionTitle number="01 — LES OBJECTIFS">
-          À la fin de cette leçon, tu sauras…
-        </SectionTitle>
-        <Objectives items={lesson.objectives} />
-      </section>
+    <div className="lesson-content">
 
       <section className="lesson-section">
-        <SectionTitle number="02 — COMPRENDRE">
-          Pourquoi adapter un site aux mobiles ?
-        </SectionTitle>
+        <span className="lesson-tag">MODULE 05 · RESPONSIVE DESIGN</span>
+        <h2>Adapter son site web aux mobiles</h2>
 
         <p>
-          Le responsive design permet à un site de s'adapter à la
-          largeur de l'écran. Un site doit rester lisible et facile
-          à utiliser sur ordinateur, tablette et téléphone.
+          Aujourd'hui, un site web est consulté depuis différents appareils :
+          ordinateurs, tablettes et smartphones. Une interface adaptée à un
+          grand écran ne fonctionne pas toujours correctement sur un petit écran.
         </p>
-
-        <div className="responsive-devices">
-          <div>
-            <Monitor size={38} />
-            <span>Ordinateur</span>
-          </div>
-          <div>
-            <Smartphone size={38} />
-            <span>Mobile</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="lesson-section">
-        <SectionTitle number="03 — EXEMPLE PRATIQUE">
-          Construire une grille responsive
-        </SectionTitle>
 
         <p>
-          Sur grand écran, les cartes sont côte à côte.
-          Sur mobile, elles se placent les unes sous les autres.
+          Le Responsive Web Design consiste à concevoir des pages capables
+          de s'adapter automatiquement à la taille de l'écran utilisé.
         </p>
-
-        <CodeExample code={lesson.code} />
-      </section>
-
-      <section className="lesson-section">
-        <SectionTitle number="04 — À RETENIR">
-          La règle des media queries
-        </SectionTitle>
 
         <div className="lesson-tip">
-          <Lightbulb size={22} />
-          <p>
-            La règle <code>@media</code> permet de modifier le CSS
-            selon la largeur de l'écran.
-          </p>
+          <strong>Projet du module :</strong>
+          Transformer une page web classique en une interface confortable
+          à utiliser sur ordinateur, tablette et smartphone.
         </div>
       </section>
 
-      <Exercise
-        items={lesson.exercise}
-        intro="Teste ton site sur plusieurs tailles d'écran."
-      />
-    </>
+      <section className="lesson-section">
+        <h2>Les objectifs pédagogiques</h2>
+        <p>À la fin de ce module, tu seras capable de :</p>
+
+        <ul>
+          <li>Comprendre le principe du Responsive Web Design.</li>
+          <li>Utiliser les media queries en CSS.</li>
+          <li>Créer des mises en page flexibles avec Flexbox et Grid.</li>
+          <li>Adapter les images et les textes aux petits écrans.</li>
+          <li>Concevoir une navigation adaptée aux smartphones.</li>
+          <li>Tester un site sur plusieurs tailles d'écran.</li>
+        </ul>
+      </section>
+
+      <section className="lesson-section">
+        <h2>1. Comprendre le Responsive Web Design</h2>
+
+        <p>
+          Le Responsive Design est une méthode de conception qui permet
+          à un site de modifier sa présentation selon les dimensions
+          de l'écran.
+        </p>
+
+        <h3>Les trois principaux formats</h3>
+
+        <div className="motion-grid">
+          <div className="lesson-card">
+            <h3>Ordinateur</h3>
+            <p>
+              Grand espace disponible. On peut afficher plusieurs colonnes,
+              une barre latérale et une navigation complète.
+            </p>
+          </div>
+
+          <div className="lesson-card">
+            <h3>Tablette</h3>
+            <p>
+              L'espace est plus limité. Certaines colonnes peuvent être
+              réduites ou réorganisées.
+            </p>
+          </div>
+
+          <div className="lesson-card">
+            <h3>Smartphone</h3>
+            <p>
+              L'affichage privilégie une seule colonne, des boutons accessibles
+              et une navigation simplifiée.
+            </p>
+          </div>
+        </div>
+
+        <div className="lesson-tip">
+          <strong>À retenir :</strong>
+          Un site responsive ne consiste pas simplement à réduire la taille
+          des éléments. Il faut aussi repenser leur organisation.
+        </div>
+      </section>
+
+      <section className="lesson-section">
+        <h2>2. Configurer la fenêtre d'affichage</h2>
+
+        <p>
+          Pour que le navigateur adapte correctement la largeur de la page
+          à celle de l'appareil, il faut ajouter une balise viewport dans
+          le document HTML.
+        </p>
+
+        <h3>Exemple dans index.html</h3>
+
+        <pre><code>{`<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>`}</code></pre>
+
+        <p>
+          Cette instruction indique au navigateur d'utiliser la largeur
+          réelle de l'écran et une échelle initiale normale.
+        </p>
+
+        <div className="lesson-tip">
+          <strong>Important :</strong>
+          Dans un projet React avec Vite, cette balise se trouve généralement
+          dans le fichier index.html à la racine du projet.
+        </div>
+      </section>
+
+      <section className="lesson-section">
+        <h2>3. Utiliser les media queries</h2>
+
+        <p>
+          Les media queries permettent d'appliquer des règles CSS uniquement
+          lorsque certaines conditions d'affichage sont remplies.
+        </p>
+
+        <p>
+          Par exemple, on peut afficher une mise en page sur deux colonnes
+          sur ordinateur et une seule colonne sur smartphone.
+        </p>
+
+        <h3>Exemple CSS</h3>
+
+        <pre><code>{`/* Mise en page sur grand écran */
+.container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* Adaptation sur smartphone */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}`}</code></pre>
+
+        <p>
+          La règle située dans la media query s'applique lorsque la largeur
+          de la fenêtre est inférieure ou égale à 768 pixels.
+        </p>
+
+        <h3>Quelques points de rupture possibles</h3>
+
+        <ul>
+          <li>480 px : petits écrans.</li>
+          <li>768 px : tablettes et écrans intermédiaires.</li>
+          <li>1024 px : écrans plus larges.</li>
+        </ul>
+
+        <p>
+          Ces valeurs sont des exemples. Il faut choisir les points de rupture
+          selon le moment où ton contenu commence à manquer d'espace.
+        </p>
+      </section>
+
+      <section className="lesson-section">
+        <h2>4. Construire une mise en page flexible</h2>
+
+        <p>
+          Une mise en page flexible s'adapte à l'espace disponible au lieu
+          d'imposer des dimensions fixes à tous les éléments.
+        </p>
+
+        <h3>Avec Flexbox</h3>
+
+        <pre><code>{`.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  flex: 1 1 250px;
+}`}</code></pre>
+
+        <p>
+          La propriété <code>flex-wrap: wrap</code> permet aux éléments
+          de passer à la ligne lorsque l'espace disponible est insuffisant.
+        </p>
+
+        <h3>Avec CSS Grid</h3>
+
+        <pre><code>{`.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}`}</code></pre>
+
+        <p>
+          Cette technique permet de créer automatiquement un nombre
+          de colonnes adapté à l'espace disponible.
+        </p>
+      </section>
+
+      <section className="lesson-section">
+        <h2>5. Adapter les images et les textes</h2>
+
+        <p>
+          Les images trop larges peuvent provoquer un défilement horizontal
+          sur smartphone. Il faut donc prévoir des dimensions flexibles.
+        </p>
+
+        <h3>Rendre les images adaptatives</h3>
+
+        <pre><code>{`img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}`}</code></pre>
+
+        <p>
+          L'image ne dépassera ainsi pas la largeur de son conteneur
+          tout en conservant ses proportions.
+        </p>
+
+        <h3>Adapter la taille des textes</h3>
+
+        <pre><code>{`h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}`}</code></pre>
+
+        <p>
+          La fonction <code>clamp()</code> permet de définir une taille
+          minimale, une taille flexible et une taille maximale.
+        </p>
+      </section>
+
+      <section className="lesson-section">
+        <h2>6. Adapter la navigation mobile</h2>
+
+        <p>
+          Un menu horizontal qui fonctionne sur ordinateur peut devenir
+          trop encombrant sur smartphone.
+        </p>
+
+        <p>
+          Il faut alors adapter l'organisation du menu, par exemple en
+          affichant les liens les uns sous les autres.
+        </p>
+
+        <pre><code>{`/* Navigation sur ordinateur */
+.navigation {
+  display: flex;
+  gap: 24px;
+}
+
+/* Navigation sur smartphone */
+@media (max-width: 768px) {
+  .navigation {
+    flex-direction: column;
+    gap: 12px;
+  }
+}`}</code></pre>
+
+        <p>
+          Pour un menu déroulant, il faudra également prévoir un bouton
+          accessible au clavier et aux technologies d'assistance.
+        </p>
+      </section>
+
+      <section className="lesson-section">
+        <h2>7. Atelier pratique : rendre une page responsive</h2>
+
+        <p>
+          Nous allons partir d'une mise en page classique composée
+          d'un contenu principal et d'une barre latérale.
+        </p>
+
+        <h3>Étape 1 – Créer la structure HTML</h3>
+
+        <pre><code>{`<div class="layout">
+  <main class="content">
+    <h1>Bienvenue</h1>
+    <p>Voici le contenu de ma page.</p>
+  </main>
+
+  <aside class="sidebar">
+    <h2>Navigation</h2>
+    <p>Mes liens utiles</p>
+  </aside>
+</div>`}</code></pre>
+
+        <h3>Étape 2 – Ajouter le CSS</h3>
+
+        <pre><code>{`.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+.content,
+.sidebar {
+  padding: 20px;
+  border-radius: 12px;
+}`}</code></pre>
+
+        <h3>Étape 3 – Adapter aux smartphones</h3>
+
+        <pre><code>{`@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+}`}</code></pre>
+
+        <p>
+          Résultat : sur ordinateur, les deux zones sont côte à côte.
+          Sur smartphone, elles sont affichées l'une sous l'autre.
+        </p>
+      </section>
+
+      <section className="lesson-section">
+        <h2>8. Tester son site sur plusieurs écrans</h2>
+
+        <p>
+          Un site responsive doit être testé sur différentes dimensions.
+          Le navigateur Chrome propose un outil permettant de simuler
+          plusieurs appareils.
+        </p>
+
+        <h3>Comment utiliser l'outil de développement ?</h3>
+
+        <ol>
+          <li>Ouvre ton site dans Google Chrome.</li>
+          <li>Fais un clic droit sur la page.</li>
+          <li>Sélectionne « Inspecter ».</li>
+          <li>Clique sur l'icône représentant un téléphone et une tablette.</li>
+          <li>Choisis une dimension d'écran et observe le résultat.</li>
+        </ol>
+
+        <p>
+          Vérifie notamment que les textes restent lisibles, que les images
+          ne débordent pas et que les boutons sont faciles à utiliser.
+        </p>
+      </section>
+
+      <section className="lesson-section">
+        <h2>9. Les erreurs à éviter</h2>
+
+        <ul>
+          <li>Utiliser des largeurs fixes trop importantes.</li>
+          <li>Oublier la balise viewport.</li>
+          <li>Laisser les images dépasser de leur conteneur.</li>
+          <li>Conserver une navigation trop encombrante sur mobile.</li>
+          <li>Utiliser des textes trop petits.</li>
+          <li>Ne jamais tester le résultat sur différentes tailles d'écran.</li>
+        </ul>
+
+        <div className="lesson-tip">
+          <strong>Bonne pratique :</strong>
+          Commence par concevoir une interface pour les petits écrans,
+          puis enrichis progressivement la mise en page pour les écrans
+          plus grands. C'est l'approche Mobile First.
+        </div>
+      </section>
+
+      <section className="lesson-section">
+        <h2>10. Évaluation des connaissances</h2>
+
+        
+{/* ÉVALUATION INTERACTIVE */}
+<section className="lesson-section">
+  <h2>10. Évaluation des connaissances</h2>
+
+  <p>
+    Teste tes connaissances avec ce quiz de trois questions.
+    Sélectionne une réponse pour chaque question, puis vérifie ton résultat.
+  </p>
+
+  <div className="lesson-card">
+    <h3>Question 1 : à quoi sert une media query ?</h3>
+
+    <label>
+      <input type="radio" name="q1" value="a" />
+      À ajouter une image dans une page.
+    </label>
+
+    <label>
+      <input type="radio" name="q1" value="b" />
+      À appliquer des styles selon les caractéristiques de l'écran.
+    </label>
+
+    <label>
+      <input type="radio" name="q1" value="c" />
+      À créer une variable JavaScript.
+    </label>
+  </div>
+
+  <div className="lesson-card">
+    <h3>Question 2 : quelle propriété rend une image flexible ?</h3>
+
+    <label>
+      <input type="radio" name="q2" value="a" />
+      max-width: 100%.
+    </label>
+
+    <label>
+      <input type="radio" name="q2" value="b" />
+      position: fixed.
+    </label>
+
+    <label>
+      <input type="radio" name="q2" value="c" />
+      display: none.
+    </label>
+  </div>
+
+  <div className="lesson-card">
+    <h3>Question 3 : que signifie Mobile First ?</h3>
+
+    <label>
+      <input type="radio" name="q3" value="a" />
+      Concevoir d'abord pour les grands écrans.
+    </label>
+
+    <label>
+      <input type="radio" name="q3" value="b" />
+      Concevoir d'abord pour les petits écrans.
+    </label>
+
+    <label>
+      <input type="radio" name="q3" value="c" />
+      Créer uniquement une application mobile.
+    </label>
+  </div>
+
+  <button
+    type="button"
+    onClick={() => {
+      const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b"
+      };
+
+      let score = 0;
+
+      Object.keys(answers).forEach((question) => {
+        const selected = document.querySelector(
+          `input[name="${question}"]:checked`
+        );
+
+        if (selected && selected.value === answers[question]) {
+          score++;
+        }
+      });
+
+      const result = document.getElementById("responsive-quiz-result");
+
+      result.innerHTML =
+        `Ton résultat : ${score}/3. ` +
+        (score === 3
+          ? "Excellent ! Tu maîtrises les bases du Responsive Design."
+          : "Continue tes révisions pour améliorer ton résultat.");
+
+      result.style.display = "block";
+    }}
+  >
+    Vérifier mes réponses
+  </button>
+
+  <div
+    id="responsive-quiz-result"
+    className="demo-message"
+    style={{ display: "none", marginTop: "20px" }}
+    aria-live="polite"
+  />
+</section>
+
+
+        <p>
+          Pour progresser, essaie de répondre aux questions sans relire
+          les explications, puis vérifie tes connaissances en pratiquant.
+        </p>
+      </section>
+
+      <section className="lesson-section">
+        <h2>Conclusion du module</h2>
+
+        <p>
+          Tu connais maintenant les principes essentiels du Responsive
+          Web Design : viewport, media queries, Flexbox, Grid, images
+          flexibles et tests sur plusieurs écrans.
+        </p>
+
+        <p>
+          La prochaine étape consiste à appliquer ces notions à un véritable
+          projet web afin de proposer une expérience confortable à tous
+          les visiteurs, quel que soit leur appareil.
+        </p>
+
+        <div className="lesson-tip">
+          <strong>Mission finale :</strong>
+          prends une page de ton projet WebStart et adapte-la pour qu'elle
+          fonctionne correctement sur ordinateur, tablette et smartphone.
+        </div>
+      </section>
+
+    </div>
   );
 }
+
 
 function TutorialPage() {
   const { slug } = useParams();

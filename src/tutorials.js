@@ -24,6 +24,7 @@ export const tutorials = [
     technology: "HTML · CSS · JS",
     status: "À venir",
     cover: "/images/web-tech-cover.webp",
+    
   },
   {
     id: 3,
